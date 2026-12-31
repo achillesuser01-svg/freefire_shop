@@ -1,0 +1,14 @@
+{
+  "name": "free-fire-shop",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "google-auth-library": "^9.10.0",
+    "mongoose": "^8.0.0"
+  }
+}
