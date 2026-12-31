@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Fire Shop</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,Tahoma,sans-serif;background:#0f1115;color:#e8e8e8;margin:0}
+  .hidden{display:none !important}
+
+  #loginView{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background-image:
+      linear-gradient(135deg,rgba(255,107,0,0.82),rgba(180,0,0,0.86)),
+      url('kelly.jpg');
+    background-size:cover;background-position:center top;background-color:#ff6b00;
+  }
+  .login-card{
+    background:rgba(15,17,21,0.82);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.1);border-radius:20px;
+    padding:2.5rem 2rem;max-width:440px;width:90%;
+    text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .login-card h1{
+    margin:0 0 .5rem;font-size:1.7rem;font-weight:900;
+    background:linear-gradient(90deg,#ff8c00,#ff2d2d);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .login-card .sub{color:#b8c0cc;font-size:.95rem;margin:0 0 1.6rem;line-height:1.6}
+  .google-wrap{display:flex;justify-content:center}
+
+  .wrap{width:100%;max-width:620px;margin:0 auto;padding:2rem}
+  .card{background:#1a1d24;border:1px solid #2a2f3a;border-radius:14px;padding:1.4rem;margin-bottom:1rem}
+  h1{margin:0 0 1rem;font-size:1.3rem}
+  h2{margin:0 0 .8rem;font-size:1.05rem;color:#cfd6e4}
+  button.ghost{background:#2a2f3a;color:#e8e8e8;border:0;border-radius:10px;padding:.5rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
+  button.ghost:hover{background:#353c4a}
+  button.danger{background:#8a2b2b;color:#fff;border:0;border-radius:8px;padding:.4rem .7rem;font-size:.78rem;cursor:pointer;font-weight:700}
+  button.danger:hover{background:#a63a3a}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:1rem}
+  .user{font-size:.85rem;color:#9aa4b2;display:flex;align-items:center;gap:.5rem}
+  .avatar{width:32px;height:32px;border-radius:50%;border:2px solid #ff6b00}
+  .item{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid #262b36}
+  .item:last-child{border-bottom:0}
+  .name{font-weight:600}
+  .sub-item{font-size:.78rem;color:#7d8796;margin-top:.2rem}
+  .price{color:#4ade80;font-weight:700}
+  .badge{font-size:.7rem;background:#1f3a2a;color:#4ade80;padding:.2rem .5rem;border-radius:6px;margin-inline-start:.5rem}
+  .badge-admin{font-size:.7rem;background:#4c1d95;color:#c4b5fd;padding:.2rem .5rem;border-radius:6px;margin-inline-start:.5rem;font-weight:700}
+  .buy{background:#2f7d4f;color:#fff;border:0;border-radius:10px;padding:.5rem .9rem;font-size:.85rem;cursor:pointer;font-weight:700}
+  .buy:hover{background:#37945c}
+  .hint{font-size:.82rem;color:#7d8796;line-height:1.6;margin:.5rem 0}
+
+  .admin-card{border-color:#7c3aed;background:linear-gradient(180deg,#1a1420,#141018)}
+  .admin-card h2{color:#c4b5fd}
+  .session-row{
+    background:#0b0d11;border:1px solid #262b36;border-radius:10px;
+    padding:.8rem;margin:.5rem 0;display:flex;flex-direction:column;gap:.4rem;
+  }
+  .session-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+  .session-name{font-weight:700;font-size:.9rem}
+  .session-email{font-size:.78rem;color:#9aa4b2}
+  .session-meta{font-size:.72rem;color:#7d8796;display:flex;flex-wrap:wrap;gap:.6rem}
+  .sid-box{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;
+    background:#000;color:#9ae6b4;padding:.35rem .55rem;border-radius:6px;
+    word-break:break-all;cursor:pointer;border:1px solid #1f3a2a;
+  }
+  .sid-box:hover{background:#05140a}
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;z-index:1000;
+    animation:fadeIn .3s ease;
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .gift-modal{
+    background:linear-gradient(135deg,#1a1d24,#2a1414);
+    border:2px solid #ff8c00;border-radius:20px;
+    padding:2rem 1.6rem;max-width:340px;width:88%;text-align:center;
+    box-shadow:0 0 40px rgba(255,140,0,.45),0 20px 60px rgba(0,0,0,.7);
+    animation:pop .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .gift-emoji{font-size:3.6rem;line-height:1;margin-bottom:.4rem;animation:bounce 1.1s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  .gift-modal h3{
+    margin:0 0 .4rem;font-size:1.25rem;font-weight:900;
+    background:linear-gradient(90deg,#ff8c00,#ffb84d,#ff8c00);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .gift-modal p{margin:0 0 1.4rem;color:#cfd6e4;font-size:.95rem;line-height:1.7}
+  .gift-modal strong{color:#ff8c00;font-size:1.15rem}
+  .gift-btn{
+    background:linear-gradient(90deg,#ff8c00,#ff2d2d);
+    border:0;border-radius:12px;padding:.9rem 2rem;
+    color:#fff;font-weight:800;font-size:1rem;cursor:pointer;width:100%;
+    box-shadow:0 6px 20px rgba(255,45,45,.4);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .gift-btn:hover:not(:disabled){transform:scale(1.03);box-shadow:0 8px 26px rgba(255,45,45,.55)}
+  .gift-btn:active:not(:disabled){transform:scale(.97)}
+  .gift-btn:disabled{opacity:.7;cursor:wait}
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <div class="login-card">
+    <h1>أهلاً بك في Free Fire Shop</h1>
+    <p class="sub">يرجى تسجيل الدخول للمتابعة</p>
+
+    <div id="g_id_onload"
+         data-client_id="YOUR_CLIENT_ID.apps.googleusercontent.com"
+         data-callback="handleGoogleLogin"
+         data-auto_prompt="false"
+         data-auto_select="false">
+    </div>
+
+    <div class="google-wrap">
+      <div class="g_id_signin"
+           data-type="standard" data-theme="filled_black"
+           data-size="large" data-text="signin_with"
+           data-shape="rectangular" data-logo_alignment="center">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="storeView" class="hidden">
+  <div class="wrap">
+
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1 style="margin:0">متجر شحن جواهر</h1>
+          <div class="user" id="userLabel"></div>
+        </div>
+        <button class="ghost" onclick="doLogout()">خروج</button>
+      </div>
+
+      <div class="item">
+        <div><div class="name">100 جوهرة <span class="badge">مكتمل</span></div><div class="sub-item">تسليم فوري</div></div>
+        <div style="display:flex;align-items:center;gap:1rem"><span class="price">$0.99</span><button class="buy" onclick="buy('100')">شحن</button></div>
+      </div>
+      <div class="item">
+        <div><div class="name">310 جوهرة <span class="badge">مكتمل</span></div><div class="sub-item">تسليم فوري</div></div>
+        <div style="display:flex;align-items:center;gap:1rem"><span class="price">$2.49</span><button class="buy" onclick="buy('310')">شحن</button></div>
+      </div>
+      <div class="item">
+        <div><div class="name">520 جوهرة <span class="badge">مكتمل</span></div><div class="sub-item">تسليم فوري</div></div>
+        <div style="display:flex;align-items:center;gap:1rem"><span class="price">$3.99</span><button class="buy" onclick="buy('520')">شحن</button></div>
+      </div>
+      <div class="item">
+        <div><div class="name">1080 جوهرة <span class="badge">مكتمل</span></div><div class="sub-item">تسليم فوري</div></div>
+        <div style="display:flex;align-items:center;gap:1rem"><span class="price">$6.99</span><button class="buy" onclick="buy('1080')">شحن</button></div>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="card admin-card hidden">
+      <div class="top">
+        <h2 style="margin:0">🔐 لوحة المدير — الجلسات الحقيقية</h2>
+        <button class="ghost" onclick="loadSessions()">🔄 تحديث</button>
+      </div>
+      <p class="hint">الجلسات المخزّنة في قاعدة البيانات. اضغط على أي <code>sid</code> لنسخه.</p>
+      <div id="sessionsList">—</div>
+    </div>
+
+  </div>
+</div>
+
+<div id="giftModal" class="modal-overlay hidden">
+  <div class="gift-modal" id="giftModalContent">
+    <div class="gift-emoji">🎁</div>
+    <h3>استلم جائزتك!</h3>
+    <p>
+      بمناسبة حلول عام <strong>2027</strong> 🎉<br>
+      احصل على <strong>50 جوهرة</strong> مجاناً في حسابك
+    </p>
+    <button class="gift-btn" id="giftBtn" onclick="claimGift()">✨ استلام</button>
+  </div>
+</div>
+
+<script>
+async function handleGoogleLogin(response) {
+  try {
+    const r = await fetch('/api/auth/google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: response.credential })
+    });
+    if (!r.ok) { alert('فشل تسجيل الدخول'); return; }
+    const data = await r.json();
+    showStore(data.user);
+  } catch (e) {
+    alert('خطأ في الاتصال بالخادم');
+    console.error(e);
+  }
+}
+
+function showStore(user) {
+  document.getElementById('userLabel').innerHTML =
+    '<img class="avatar" src="' + (user.picture || '') + '" alt="">' +
+    '<span>' + escapeHtml(user.name) + ' • ' + escapeHtml(user.email) + '</span>' +
+    (user.isAdmin ? '<span class="badge-admin">مدير</span>' : '');
+
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('storeView').classList.remove('hidden');
+
+  if (user.isAdmin) {
+    document.getElementById('adminPanel').classList.remove('hidden');
+    loadSessions();
+  }
+
+  if (user.giftClaimed === false) {
+    setTimeout(showGiftModal, 600);
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function showGiftModal() {
+  document.getElementById('giftModal').classList.remove('hidden');
+}
+
+async function claimGift() {
+  const btn = document.getElementById('giftBtn');
+  btn.disabled = true;
+  btn.textContent = 'جاري الاستلام...';
+
+  try {
+    const r = await fetch('/api/claim-gift', { method: 'POST' });
+    if (!r.ok) throw new Error('فشل');
+
+    document.getElementById('giftModalContent').innerHTML =
+      '<div class="gift-emoji">🎉</div>' +
+      '<h3>مبروك!</h3>' +
+      '<p>تم استلام <strong>50 جوهرة</strong> بنجاح<br>استمتع بالمتجر! 🎁</p>';
+
+    setTimeout(() => {
+      document.getElementById('giftModal').classList.add('hidden');
+    }, 2000);
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = '✨ استلام';
+    alert('حدث خطأ، حاول مرة أخرى');
+  }
+}
+
+async function loadSessions() {
+  const el = document.getElementById('sessionsList');
+  el.innerHTML = '<p class="hint">جاري التحميل…</p>';
+
+  const r = await fetch('/api/admin/sessions');
+  if (!r.ok) {
+    el.innerHTML = '<p class="hint">❌ غير مصرَّح بعرض الجلسات.</p>';
+    return;
+  }
+  const data = await r.json();
+
+  if (data.count === 0) {
+    el.innerHTML = '<p class="hint">لا توجد جلسات نشطة حالياً.</p>';
+    return;
+  }
+
+  el.innerHTML = data.sessions.map(s => `
+    <div class="session-row">
+      <div class="session-head">
+        <div>
+          <div class="session-name">
+            👤 ${escapeHtml(s.name || '(بدون اسم)')}
+            ${s.isCurrent ? '<span class="badge-admin">أنت</span>' : ''}
+            ${s.giftClaimed ? '<span class="badge">🎁 استلم</span>' : ''}
+          </div>
+          <div class="session-email">${escapeHtml(s.email)}</div>
+        </div>
+        <button class="danger" onclick="deleteSession('${escapeHtml(s.sid)}')">إنهاء</button>
+      </div>
+      <div class="session-meta">
+        <span>📅 ${new Date(s.createdAt).toLocaleString('ar')}</span>
+        <span>⏳ ${new Date(s.expiresAt).toLocaleString('ar')}</span>
+      </div>
+      <div class="sid-box" onclick="copySid(this)" title="اضغط للنسخ">${escapeHtml(s.sid)}</div>
+    </div>
+  `).join('');
+}
+
+function copySid(el) {
+  const text = el.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const old = el.textContent;
+    el.textContent = '✅ تم النسخ!';
+    setTimeout(() => el.textContent = old, 1200);
+  });
+}
+
+async function deleteSession(sid) {
+  if (!confirm('إنهاء هذه الجلسة قسرياً؟')) return;
+  const r = await fetch('/api/admin/sessions/' + encodeURIComponent(sid), { method: 'DELETE' });
+  if (r.ok) loadSessions();
+  else alert('فشل إنهاء الجلسة');
+}
+
+window.addEventListener('load', async () => {
+  try {
+    const r = await fetch('/api/me');
+    if (r.ok) {
+      const user = await r.json();
+      showStore(user);
+    }
+  } catch (e) { /* لا شيء */ }
+});
+
+async function doLogout() {
+  await fetch('/api/logout', { method: 'POST' });
+  if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
+  location.reload();
+}
+
+function buy(item) {
+  alert('طلب ' + item + ' جوهرة — تم');
+}
+</script>
+</body>
+</html>
